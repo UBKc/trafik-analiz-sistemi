@@ -1,0 +1,196 @@
+{
+ "model": "D:/trafik_veri/modeller/yolo11n/weights/best.pt",
+ "izleyici": "botsort.yaml",
+ "sinifsiz_nms": true,
+ "dizi": 7,
+ "kare": 8040,
+ "sure_sn": 260.7,
+ "fps": 30.8,
+ "takip": {
+  "HOTA": 68.55,
+  "DetA": 61.25,
+  "AssA": 77.13,
+  "MOTA": 67.27,
+  "IDF1": 82.37,
+  "IDSW": 16,
+  "FP": 3708,
+  "FN": 7684,
+  "Frag": 145
+ },
+ "sayim": {
+  "gt_toplam": 240,
+  "tahmin_toplam": 226,
+  "toplam_hata_yuzde": -5.83,
+  "dizi_mae": 2.0,
+  "dizi_ortalama_yuzde_hata": 8.28,
+  "sinif_gt": {
+   "car": 215,
+   "van": 16,
+   "bus": 8,
+   "others": 1
+  },
+  "sinif_tahmin": {
+   "car": 208,
+   "bus": 8,
+   "van": 10
+  },
+  "diziler": {
+   "MVI_39801": {
+    "cizgi": [
+     [
+      623.9999999999999,
+      0.0
+     ],
+     [
+      623.9999999999999,
+      540.0
+     ]
+    ],
+    "gt": {
+     "car": 40
+    },
+    "tahmin": {
+     "car": 39
+    },
+    "gt_toplam": 40,
+    "tahmin_toplam": 39
+   },
+   "MVI_39811": {
+    "cizgi": [
+     [
+      527.9999999999999,
+      0.0
+     ],
+     [
+      527.9999999999999,
+      540.0
+     ]
+    ],
+    "gt": {
+     "car": 8
+    },
+    "tahmin": {
+     "car": 8
+    },
+    "gt_toplam": 8,
+    "tahmin_toplam": 8
+   },
+   "MVI_39821": {
+    "cizgi": [
+     [
+      623.9999999999999,
+      0.0
+     ],
+     [
+      623.9999999999999,
+      540.0
+     ]
+    ],
+    "gt": {
+     "van": 4,
+     "car": 26,
+     "bus": 1
+    },
+    "tahmin": {
+     "car": 29,
+     "bus": 1,
+     "van": 1
+    },
+    "gt_toplam": 31,
+    "tahmin_toplam": 31
+   },
+   "MVI_39851": {
+    "cizgi": [
+     [
+      0.0,
+      189.0
+     ],
+     [
+      960.0,
+      189.0
+     ]
+    ],
+    "gt": {
+     "car": 28,
+     "van": 2,
+     "bus": 1
+    },
+    "tahmin": {
+     "car": 19,
+     "bus": 1
+    },
+    "gt_toplam": 31,
+    "tahmin_toplam": 20
+   },
+   "MVI_39861": {
+    "cizgi": [
+     [
+      479.99999999999994,
+      0.0
+     ],
+     [
+      479.99999999999994,
+      540.0
+     ]
+    ],
+    "gt": {
+     "car": 10
+    },
+    "tahmin": {
+     "car": 8
+    },
+    "gt_toplam": 10,
+    "tahmin_toplam": 8
+   },
+   "MVI_63521": {
+    "cizgi": [
+     [
+      0.0,
+      189.0
+     ],
+     [
+      960.0,
+      189.0
+     ]
+    ],
+    "gt": {
+     "car": 77,
+     "van": 7,
+     "bus": 4,
+     "others": 1
+    },
+    "tahmin": {
+     "car": 79,
+     "van": 6,
+     "bus": 4
+    },
+    "gt_toplam": 89,
+    "tahmin_toplam": 89
+   },
+   "MVI_63525": {
+    "cizgi": [
+     [
+      0.0,
+      242.99999999999997
+     ],
+     [
+      960.0,
+      242.99999999999997
+     ]
+    ],
+    "gt": {
+     "car": 26,
+     "van": 3,
+     "bus": 2
+    },
+    "tahmin": {
+     "car": 26,
+     "van": 3,
+     "bus": 2
+    },
+    "gt_toplam": 31,
+    "tahmin_toplam": 31
+   }
+  }
+ }
+}

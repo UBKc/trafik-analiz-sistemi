@@ -1,0 +1,58 @@
+name: docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  birim-testleri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy opencv-python-headless pytest
+      - run: python -m pytest -q testler/test_kurallar.py
+
+  imaj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: imaji derle
+        run: docker compose build
+      - name: servisleri baslat
+        run: docker compose up -d
+      - name: api ayakta mi
+        run: |
+          for i in $(seq 1 60); do curl -fs http://localhost:8000/saglik && break; sleep 2; done
+          curl -fs http://localhost:8000/saglik
+      - name: ornek klibi analiz et
+        run: |
+          id=$(curl -fs -F video=@ornek/ornek.mp4 -F "sahne=<sahneler/ornek.json" -F maks_kare=100 \
+               http://localhost:8000/analizler | python3 -c "import sys, json; print(json.load(sys.stdin)['id'])")
+          echo "is: $id"
+          for i in $(seq 1 120); do
+            durum=$(curl -fs http://localhost:8000/analizler/$id | python3 -c "import sys, json; print(json.load(sys.stdin)['durum'])")
+            echo "$durum"
+            [ "$durum" = "bitti" ] || [ "$durum" = "hata" ] && break
+            sleep 3
+          done
+          curl -fs http://localhost:8000/analizler/$id
+          curl -fs http://localhost:8000/analizler/$id/sonuc > sonuc.json
+          python3 - <<'EOF'
+          import json
+          s = json.load(open("sonuc.json"))
+          print({k: s[k] for k in ("kare", "sayim", "iz_sayisi", "ihlal_sayisi", "islem_fps")})
+          assert s["kare"] == 100
+          assert s["iz_sayisi"] > 0, "hic arac takip edilmedi"
+          EOF
+          curl -fs -o /dev/null -w "video: %{http_code} %{size_download} bayt\n" http://localhost:8000/analizler/$id/video
+      - name: pano ayakta mi
+        run: |
+          for i in $(seq 1 30); do curl -fs http://localhost:8501/_stcore/health && break; sleep 2; done
+          curl -fs http://localhost:8501/_stcore/health
+      - name: kayitlar
+        if: always()
+        run: docker compose logs --tail 80

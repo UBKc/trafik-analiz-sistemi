@@ -1,0 +1,15 @@
+# egitim ve degerlendirme icin, torch'u cuda surumuyle ayrica kuruyorum
+ultralytics==8.4.218
+lap==0.5.14
+trackeval==1.3.0
+pycocotools
+gdown
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart
+imageio-ffmpeg==0.8.2
+streamlit==1.68.0
+requests
+pandas
+altair
+pytest

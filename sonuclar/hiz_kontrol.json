@@ -1,0 +1,127 @@
+{
+ "sahne": "sahneler/MVI_20032_hiz.json",
+ "diziler": {
+  "MVI_20032": {
+   "kare": 437,
+   "kamera_kaymasi_px": {
+    "x": [
+     -6.6,
+     0.4
+    ],
+    "y": [
+     -32.4,
+     0.4
+    ]
+   },
+   "gt_iz_olculen": 6,
+   "gt_hiz_kmh": {
+    "ortanca": 51.4,
+    "c25": 32.1,
+    "c75": 59.0,
+    "en_az": 13.3,
+    "en_cok": 61.9
+   },
+   "tahmin_iz_olculen": 6,
+   "eslesen": 6
+  },
+  "MVI_20033": {
+   "kare": 784,
+   "kamera_kaymasi_px": {
+    "x": [
+     -5.3,
+     -0.5
+    ],
+    "y": [
+     -36.5,
+     -25.1
+    ]
+   },
+   "gt_iz_olculen": 21,
+   "gt_hiz_kmh": {
+    "ortanca": 52.8,
+    "c25": 45.1,
+    "c75": 54.4,
+    "en_az": 0.8,
+    "en_cok": 67.6
+   },
+   "tahmin_iz_olculen": 21,
+   "eslesen": 21
+  },
+  "MVI_20034": {
+   "kare": 800,
+   "kamera_kaymasi_px": {
+    "x": [
+     -3.4,
+     2.4
+    ],
+    "y": [
+     -45.7,
+     -30.0
+    ]
+   },
+   "gt_iz_olculen": 35,
+   "gt_hiz_kmh": {
+    "ortanca": 45.3,
+    "c25": 35.2,
+    "c75": 53.8,
+    "en_az": 1.4,
+    "en_cok": 76.4
+   },
+   "tahmin_iz_olculen": 38,
+   "eslesen": 36
+  },
+  "MVI_20035": {
+   "kare": 800,
+   "kamera_kaymasi_px": {
+    "x": [
+     -8.9,
+     -0.6
+    ],
+    "y": [
+     -57.0,
+     -37.7
+    ]
+   },
+   "gt_iz_olculen": 58,
+   "gt_hiz_kmh": {
+    "ortanca": 38.9,
+    "c25": 33.7,
+    "c75": 43.8,
+    "en_az": 20.0,
+    "en_cok": 64.2
+   },
+   "tahmin_iz_olculen": 58,
+   "eslesen": 58
+  }
+ },
+ "toplam": {
+  "gt_iz_olculen": 120,
+  "gt_hiz_kmh": {
+   "ortanca": 43.2,
+   "c25": 34.4,
+   "c75": 51.7,
+   "en_az": 0.8,
+   "en_cok": 76.4
+  },
+  "uzak_yakin_orani": {
+   "iz": 109,
+   "ortanca": 1.01,
+   "c25": 0.942,
+   "c75": 1.064,
+   "en_az": 0.707,
+   "en_cok": 15.994
+  }
+ },
+ "tahmin": {
+  "model": "D:/trafik_veri/modeller/yolo11n/weights/best.pt",
+  "izleyici": "botsort.yaml",
+  "iz_olculen": 123,
+  "eslesen": 121,
+  "fark_kmh": {
+   "ortalama": 0.13,
+   "ortalama_mutlak": 0.79,
+   "ortanca_mutlak": 0.58,
+   "c90_mutlak": 1.49
+  }
+ }
+}

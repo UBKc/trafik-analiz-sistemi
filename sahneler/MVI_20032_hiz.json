@@ -1,0 +1,90 @@
+{
+ "ad": "MVI_20032",
+ "not": "hiz kalibrasyonu varsayima dayanir: serit 3,75 m, kesikli cizgi 6 m cizgi + 9 m bosluk. noktalar ilk kareye gore, kamera titremesi duzeltiliyor",
+ "fps": 25,
+ "kamera_sabitle": true,
+ "sayim_cizgileri": [
+  {
+   "ad": "giden",
+   "a": [
+    560,
+    330
+   ],
+   "b": [
+    960,
+    330
+   ]
+  },
+  {
+   "ad": "gelen",
+   "a": [
+    80,
+    330
+   ],
+   "b": [
+    535,
+    330
+   ]
+  }
+ ],
+ "hiz": {
+  "goruntu": [
+   [
+    556,
+    220
+   ],
+   [
+    650,
+    220
+   ],
+   [
+    805,
+    482
+   ],
+   [
+    592,
+    482
+   ]
+  ],
+  "dunya": [
+   [
+    0,
+    30
+   ],
+   [
+    3.75,
+    30
+   ],
+   [
+    3.75,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "bolge": [
+   [
+    300,
+    220
+   ],
+   [
+    790,
+    220
+   ],
+   [
+    960,
+    420
+   ],
+   [
+    960,
+    482
+   ],
+   [
+    60,
+    482
+   ]
+  ]
+ }
+}

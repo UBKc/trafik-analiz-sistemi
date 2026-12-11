@@ -1,0 +1,55 @@
+{
+ "not": "MVI_20035 ilk 800 kare (960x540), sahneler/ornek.json, ince ayarli yolo11n, analiz_et.py ile uctan uca: video okuma, tespit, takip, kurallar, cizim ve video yazma. RTX 3050 Ti Laptop 4 GB, Ryzen 7 6800H",
+ "calismalar": {
+  "gpu_botsort_1": {
+   "kare": 800,
+   "islem_sn": 27.0,
+   "islem_fps": 29.6,
+   "iz_sayisi": 143,
+   "sayim": {
+    "van": 5,
+    "car": 51
+   }
+  },
+  "gpu_botsort_2": {
+   "kare": 800,
+   "islem_sn": 27.7,
+   "islem_fps": 28.9,
+   "iz_sayisi": 143,
+   "sayim": {
+    "van": 5,
+    "car": 51
+   }
+  },
+  "gpu_botsort_3": {
+   "kare": 800,
+   "islem_sn": 27.6,
+   "islem_fps": 29.0,
+   "iz_sayisi": 143,
+   "sayim": {
+    "van": 5,
+    "car": 51
+   }
+  },
+  "gpu_bytetrack": {
+   "kare": 800,
+   "islem_sn": 23.7,
+   "islem_fps": 33.8,
+   "iz_sayisi": 145,
+   "sayim": {
+    "van": 5,
+    "car": 51
+   }
+  },
+  "cpu_botsort": {
+   "kare": 800,
+   "islem_sn": 36.6,
+   "islem_fps": 21.9,
+   "iz_sayisi": 144,
+   "sayim": {
+    "van": 5,
+    "car": 51
+   }
+  }
+ }
+}

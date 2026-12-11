@@ -1,0 +1,25 @@
+{
+ "dizi": "MVI_39361",
+ "kare": 2030,
+ "etiketli_kare": 41,
+ "dogru": 41,
+ "dogruluk": 100.0,
+ "karisiklik": {
+  "kirmizi": {
+   "kirmizi": 27
+  },
+  "yesil": {
+   "yesil": 14
+  }
+ },
+ "kamera_kaymasi_px": {
+  "x_en_az": -1,
+  "x_en_cok": 43,
+  "y_en_az": -34,
+  "y_en_cok": 9
+ },
+ "durum_degisimi_kareleri": [
+  1340,
+  1345
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "model": "D:/trafik_veri/modeller/yolo11n/weights/best.pt",
+ "izleyici": "botsort.yaml",
+ "dizi": 40,
+ "toplam": {
+  "harita_hucre": 1704,
+  "ileri_uygun": 840,
+  "ileri_alarm": 87,
+  "ileri_alarm_tum": 87,
+  "geri_uygun": 839,
+  "geri_alarm": 747
+ },
+ "yanlis_alarm_orani": 10.36,
+ "yakalama_orani": 89.03,
+ "diziler": {
+  "MVI_39031": {
+   "harita_hucre": 23,
+   "ileri_uygun": 16,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 16,
+   "geri_alarm": 16
+  },
+  "MVI_39051": {
+   "harita_hucre": 36,
+   "ileri_uygun": 14,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 14,
+   "geri_alarm": 14
+  },
+  "MVI_39211": {
+   "harita_hucre": 11,
+   "ileri_uygun": 6,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 6,
+   "geri_alarm": 6
+  },
+  "MVI_39271": {
+   "harita_hucre": 52,
+   "ileri_uygun": 32,
+   "ileri_alarm": 1,
+   "ileri_alarm_tum": 1,
+   "geri_uygun": 32,
+   "geri_alarm": 32
+  },
+  "MVI_39311": {
+   "harita_hucre": 23,
+   "ileri_uygun": 22,
+   "ileri_alarm": 1,
+   "ileri_alarm_tum": 1,
+   "geri_uygun": 22,
+   "geri_alarm": 22
+  },
+  "MVI_39361": {
+   "harita_hucre": 11,
+   "ileri_uygun": 30,
+   "ileri_alarm": 18,
+   "ileri_alarm_tum": 18,
+   "geri_uygun": 30,
+   "geri_alarm": 2
+  },
+  "MVI_39371": {
+   "harita_hucre": 70,
+   "ileri_uygun": 22,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 23,
+   "geri_alarm": 23
+  },
+  "MVI_39401": {
+   "harita_hucre": 118,
+   "ileri_uygun": 51,
+   "ileri_alarm": 1,
+   "ileri_alarm_tum": 1,
+   "geri_uygun": 51,
+   "geri_alarm": 50
+  },
+  "MVI_39501": {
+   "harita_hucre": 8,
+   "ileri_uygun": 9,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 10,
+   "geri_alarm": 10
+  },
+  "MVI_39511": {
+   "harita_hucre": 2,
+   "ileri_uygun": 2,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 2,
+   "geri_alarm": 2
+  },
+  "MVI_40701": {
+   "harita_hucre": 77,
+   "ileri_uygun": 38,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 38,
+   "geri_alarm": 38
+  },
+  "MVI_40711": {
+   "harita_hucre": 42,
+   "ileri_uygun": 12,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 12,
+   "geri_alarm": 12
+  },
+  "MVI_40712": {
+   "harita_hucre": 49,
+   "ileri_uygun": 28,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 27,
+   "geri_alarm": 27
+  },
+  "MVI_40714": {
+   "harita_hucre": 12,
+   "ileri_uygun": 7,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 6,
+   "geri_alarm": 6
+  },
+  "MVI_40742": {
+   "harita_hucre": 27,
+   "ileri_uygun": 5,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 5,
+   "geri_alarm": 5
+  },
+  "MVI_40743": {
+   "harita_hucre": 74,
+   "ileri_uygun": 29,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 29,
+   "geri_alarm": 29
+  },
+  "MVI_40761": {
+   "harita_hucre": 31,
+   "ileri_uygun": 23,
+   "ileri_alarm": 3,
+   "ileri_alarm_tum": 3,
+   "geri_uygun": 22,
+   "geri_alarm": 19
+  },
+  "MVI_40762": {
+   "harita_hucre": 47,
+   "ileri_uygun": 24,
+   "ileri_alarm": 2,
+   "ileri_alarm_tum": 2,
+   "geri_uygun": 19,
+   "geri_alarm": 17
+  },
+  "MVI_40763": {
+   "harita_hucre": 20,
+   "ileri_uygun": 19,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 21,
+   "geri_alarm": 19
+  },
+  "MVI_40771": {
+   "harita_hucre": 60,
+   "ileri_uygun": 11,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 12,
+   "geri_alarm": 12
+  },
+  "MVI_40772": {
+   "harita_hucre": 0,
+   "ileri_uygun": 0,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 0,
+   "geri_alarm": 0
+  },
+  "MVI_40773": {
+   "harita_hucre": 0,
+   "ileri_uygun": 0,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 0,
+   "geri_alarm": 0
+  },
+  "MVI_40774": {
+   "harita_hucre": 0,
+   "ileri_uygun": 0,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 0,
+   "geri_alarm": 0
+  },
+  "MVI_40775": {
+   "harita_hucre": 41,
+   "ileri_uygun": 6,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 6,
+   "geri_alarm": 6
+  },
+  "MVI_40792": {
+   "harita_hucre": 1,
+   "ileri_uygun": 0,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 0,
+   "geri_alarm": 0
+  },
+  "MVI_40793": {
+   "harita_hucre": 116,
+   "ileri_uygun": 39,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 35,
+   "geri_alarm": 34
+  },
+  "MVI_40851": {
+   "harita_hucre": 27,
+   "ileri_uygun": 19,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 18,
+   "geri_alarm": 18
+  },
+  "MVI_40852": {
+   "harita_hucre": 56,
+   "ileri_uygun": 39,
+   "ileri_alarm": 1,
+   "ileri_alarm_tum": 1,
+   "geri_uygun": 38,
+   "geri_alarm": 38
+  },
+  "MVI_40853": {
+   "harita_hucre": 59,
+   "ileri_uygun": 32,
+   "ileri_alarm": 11,
+   "ileri_alarm_tum": 11,
+   "geri_uygun": 35,
+   "geri_alarm": 25
+  },
+  "MVI_40854": {
+   "harita_hucre": 90,
+   "ileri_uygun": 34,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 34,
+   "geri_alarm": 33
+  },
+  "MVI_40855": {
+   "harita_hucre": 23,
+   "ileri_uygun": 9,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 7,
+   "geri_alarm": 7
+  },
+  "MVI_40863": {
+   "harita_hucre": 20,
+   "ileri_uygun": 3,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 4,
+   "geri_alarm": 3
+  },
+  "MVI_40864": {
+   "harita_hucre": 95,
+   "ileri_uygun": 37,
+   "ileri_alarm": 4,
+   "ileri_alarm_tum": 4,
+   "geri_uygun": 39,
+   "geri_alarm": 33
+  },
+  "MVI_40891": {
+   "harita_hucre": 53,
+   "ileri_uygun": 24,
+   "ileri_alarm": 3,
+   "ileri_alarm_tum": 3,
+   "geri_uygun": 23,
+   "geri_alarm": 20
+  },
+  "MVI_40892": {
+   "harita_hucre": 78,
+   "ileri_uygun": 60,
+   "ileri_alarm": 32,
+   "ileri_alarm_tum": 32,
+   "geri_uygun": 61,
+   "geri_alarm": 34
+  },
+  "MVI_40901": {
+   "harita_hucre": 54,
+   "ileri_uygun": 19,
+   "ileri_alarm": 4,
+   "ileri_alarm_tum": 4,
+   "geri_uygun": 18,
+   "geri_alarm": 15
+  },
+  "MVI_40902": {
+   "harita_hucre": 79,
+   "ileri_uygun": 41,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 42,
+   "geri_alarm": 42
+  },
+  "MVI_40903": {
+   "harita_hucre": 58,
+   "ileri_uygun": 48,
+   "ileri_alarm": 4,
+   "ileri_alarm_tum": 4,
+   "geri_uygun": 53,
+   "geri_alarm": 50
+  },
+  "MVI_40904": {
+   "harita_hucre": 14,
+   "ileri_uygun": 12,
+   "ileri_alarm": 0,
+   "ileri_alarm_tum": 0,
+   "geri_uygun": 10,
+   "geri_alarm": 10
+  },
+  "MVI_40905": {
+   "harita_hucre": 47,
+   "ileri_uygun": 18,
+   "ileri_alarm": 2,
+   "ileri_alarm_tum": 2,
+   "geri_uygun": 19,
+   "geri_alarm": 18
+  }
+ }
+}

@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    image: trafik-analiz
+    ports:
+      - "8000:8000"
+    environment:
+      - TRAFIK_MODEL=${TRAFIK_MODEL:-yolo11n.pt}
+    volumes:
+      - veri:/veri
+      - ./modeller:/uygulama/modeller:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/saglik"]
+      interval: 5s
+      retries: 20
+
+  pano:
+    image: trafik-analiz
+    command: ["streamlit", "run", "pano/app.py", "--server.port", "8501", "--server.address", "0.0.0.0",
+              "--server.headless", "true", "--browser.gatherUsageStats", "false", "--client.toolbarMode", "viewer"]
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  veri:

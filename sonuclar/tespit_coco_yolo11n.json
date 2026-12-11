@@ -1,0 +1,60 @@
+{
+ "model": "D:/trafik_veri/modeller/yolo11n.pt",
+ "bolum": "test",
+ "imgsz": 640,
+ "sinifsiz": true,
+ "resim": 5625,
+ "kutu": 63377,
+ "tahmin": 718718,
+ "genel": {
+  "mAP50_95": 0.5611,
+  "mAP50": 0.8407,
+  "mAP75": 0.6446,
+  "AP_kucuk": 0.1236,
+  "AP_orta": 0.5238,
+  "AP_buyuk": 0.7216,
+  "AR100": 0.6453
+ },
+ "hava": {
+  "cloudy": {
+   "resim": 1283,
+   "mAP50_95": 0.5877,
+   "mAP50": 0.8714,
+   "mAP75": 0.6902,
+   "AP_kucuk": 0.1947,
+   "AP_orta": 0.5826,
+   "AP_buyuk": 0.7557,
+   "AR100": 0.669
+  },
+  "night": {
+   "resim": 1851,
+   "mAP50_95": 0.5805,
+   "mAP50": 0.8725,
+   "mAP75": 0.6609,
+   "AP_kucuk": 0.0305,
+   "AP_orta": 0.5073,
+   "AP_buyuk": 0.7352,
+   "AR100": 0.6681
+  },
+  "rainy": {
+   "resim": 1292,
+   "mAP50_95": 0.5195,
+   "mAP50": 0.7721,
+   "mAP75": 0.5832,
+   "AP_kucuk": 0.0731,
+   "AP_orta": 0.4752,
+   "AP_buyuk": 0.6835,
+   "AR100": 0.6006
+  },
+  "sunny": {
+   "resim": 1199,
+   "mAP50_95": 0.5796,
+   "mAP50": 0.8879,
+   "mAP75": 0.6836,
+   "AP_kucuk": 0.1295,
+   "AP_orta": 0.5391,
+   "AP_buyuk": 0.7485,
+   "AR100": 0.658
+  }
+ }
+}

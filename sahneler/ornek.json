@@ -1,0 +1,19 @@
+{
+ "ad": "ornek",
+ "not": "ornek/ornek.mp4 icin (UA-DETRAC MVI_20035, ilk 250 kare). hiz kalibrasyonu MVI_20032 sahnesinden, bu klibin ilk karesine olculen kayma (-0.6, -39.2 px) eklenerek tasindi. serit 3,75 m ve kesikli cizgi 6+9 m varsayimdir",
+ "fps": 25,
+ "kamera_sabitle": true,
+ "sayim_cizgileri": [
+  {"ad": "giden", "a": [559, 291], "b": [959, 291]},
+  {"ad": "gelen", "a": [79, 291], "b": [534, 291]}
+ ],
+ "hiz": {
+  "goruntu": [[555, 181], [649, 181], [804, 443], [591, 443]],
+  "dunya": [[0, 30], [3.75, 30], [3.75, 0], [0, 0]],
+  "bolge": [[299, 181], [789, 181], [959, 381], [959, 443], [59, 443]]
+ },
+ "seritler": [
+  {"ad": "gelen", "poligon": [[372, 100], [527, 100], [545, 539], [0, 539], [0, 507]], "yon": [0, 1]},
+  {"ad": "giden", "poligon": [[555, 100], [720, 100], [959, 381], [959, 539], [605, 539]], "yon": [0, -1]}
+ ]
+}

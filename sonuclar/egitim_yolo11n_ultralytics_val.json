@@ -1,0 +1,34 @@
+{
+ "val": {
+  "mAP50": 0.6616,
+  "mAP50_95": 0.4971,
+  "sinif_mAP50_95": {
+   "car": 0.5603,
+   "bus": 0.7296,
+   "van": 0.3703,
+   "others": 0.3282
+  },
+  "hiz_ms": {
+   "preprocess": 0.62,
+   "inference": 2.89,
+   "loss": 0.0,
+   "postprocess": 1.1
+  }
+ },
+ "test": {
+  "mAP50": 0.6027,
+  "mAP50_95": 0.4208,
+  "sinif_mAP50_95": {
+   "car": 0.6037,
+   "bus": 0.5397,
+   "van": 0.3897,
+   "others": 0.15
+  },
+  "hiz_ms": {
+   "preprocess": 0.81,
+   "inference": 2.43,
+   "loss": 0.0,
+   "postprocess": 1.08
+  }
+ }
+}

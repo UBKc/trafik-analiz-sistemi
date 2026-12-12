@@ -30,7 +30,7 @@ def main():
     ap.add_argument("--xml", default="D:/trafik_veri/indirilen/annos/xml/DETRAC-Test-Annotations-XML")
     # takip_degerlendir.py'nin --kok ve --ad ile yazdigi klasorler
     ap.add_argument("--izleyiciler", default="D:/trafik_veri/takip:bytetrack_ft,D:/trafik_veri/takip_b:botsort_ft,"
-                                              "D:/trafik_veri/takip_c:bytetrack_coco")
+                                              "D:/trafik_veri/takip_k:botsort_kamerasiz,D:/trafik_veri/takip_c:bytetrack_coco")
     ap.add_argument("--cikti", default="sonuclar/takip_kamera_durumu.json")
     a = ap.parse_args()
 

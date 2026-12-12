@@ -90,7 +90,14 @@ BoT-SORT kamera hareketini telafi ediyor (kareler arasındaki optik akıştan ka
 | Sabit kamera | 31 | 41.570 | 68,93 | 68,22 | **70,28** |
 | Titreyen kamera | 9 | 14.770 | 59,51 | 57,98 | **60,58** |
 
-BoT-SORT'un kazancı titreyen kamerada biraz daha büyük (+2,6) ama sabit kamerada da neredeyse aynı (+2,1). Yani farkın çoğu kamera telafisinden gelmiyor. İki takipçinin eşleştirme ayarları ve Kalman durumu da farklı, hangisinin etkili olduğunu ayrıca denemedim.
+BoT-SORT'un kazancı titreyen kamerada biraz daha büyük (+2,6) ama sabit kamerada da neredeyse aynı (+2,1). Bunu doğrudan denemek için BoT-SORT'u kamera telafisi kapalıyken (`izleyiciler/botsort_kamerasiz.yaml`) bütün test videolarında yeniden çalıştırdım:
+
+| Test, ince ayarlı + BoT-SORT | HOTA | IDF1 | Kimlik değişimi | Titreyen kamerada HOTA |
+|---|---|---|---|---|
+| kamera telafisi açık (varsayılan) | 68,06 | 79,47 | 1.052 | 60,58 |
+| kamera telafisi kapalı | 68,05 | 79,38 | 1.065 | 60,58 |
+
+Fark yok, doğrulama videolarında da yoktu (HOTA 68,55 ve 68,55). Yani BoT-SORT'un ByteTrack'e üstünlüğü kamera telafisinden gelmiyor. Geriye iki takipçinin farklı kalan kısımları kalıyor: Kalman filtresinin durumu (BoT-SORT kutunun genişliğini ve yüksekliğini ayrı izliyor) ve eşleştirme ayrıntıları. Bunları ayrıca denemedim. Sayım, hız ve yanlış yön kuralları zaten takipçinin değil, kendi faz korelasyonu düzeltmemin koordinatlarını kullanıyor.
 
 **NMS ayarı.** İlk ölçümde NMS'i Ultralytics'in varsayılanı gibi sınıf bazında bırakmıştım. Aynı araca hem "otomobil" hem "kamyonet" kutusu gelince ikisi de hayatta kalıyor ve takipçi iki ayrı iz açıyordu. Sınıflar birbirini dışladığı için NMS'i sınıfsız yaptım. Bu kararı test setine bakmadan, doğrulama videolarında verdim:
 
@@ -100,6 +107,17 @@ BoT-SORT'un kazancı titreyen kamerada biraz daha büyük (+2,6) ama sabit kamer
 | **sınıfsız NMS** | **64,24** | **63,90** | **80,44** | **22** | **4.181** |
 
 Testte de aynı yönde etki etti: ince ayarlı modelde HOTA 65,24'ten 66,19'a, IDF1 76,72'den 78,24'e çıktı, kimlik değişimi 1.537'den 1.172'ye indi.
+
+**Takip eşiği.** İnce ayarlı model COCO modelinden daha çok yanlış pozitif üretiyor. Bu yüzden BoT-SORT'un iz açma ve ilk eşleşme eşiğini (varsayılan 0,25) yükseltmeyi doğrulama videolarında denedim (ayarlar `izleyiciler/` klasöründe):
+
+| Doğrulama, BoT-SORT | HOTA | MOTA | IDF1 | Kimlik değişimi | Yanlış pozitif | Kaçan | Video başına sayım hatası |
+|---|---|---|---|---|---|---|---|
+| **eşik 0,25 (varsayılan)** | **68,55** | 67,27 | **82,37** | 16 | 3.708 | **7.684** | **2,0** |
+| eşik 0,35 | 68,40 | 67,13 | 82,21 | 14 | 3.573 | 7.869 | 2,14 |
+| eşik 0,45 | 68,41 | **67,65** | 82,29 | **8** | 3.065 | 8.202 | 3,0 |
+| eşik 0,55 | 68,00 | 67,48 | 81,99 | **8** | **2.626** | 8.701 | 3,43 |
+
+Eşik yükseldikçe yanlış pozitif azalıyor ama kaçan araç da artıyor. HOTA iyileşmiyor, sayım kötüleşiyor. Bu yüzden varsayılanı değiştirmedim ve test videolarında denemedim.
 
 ### 3. Sayım
 
@@ -192,8 +210,8 @@ Video 25 fps, yani ekran kartıyla gerçek zamandan biraz hızlı. Ekran kartıy
 
 ## Çıkardığım sonuçlar
 
-- **mAP'deki iyileşme takibe aynen yansımadı.** İnce ayar sınıfsız mAP50-95'i 0,561'den 0,604'e çıkardı, ama aynı takipçiyle (ByteTrack) HOTA sadece 66,02'den 66,19'a çıktı, MOTA ise 72,74'ten 69,54'e düştü. mAP bütün güven eşiklerini kapsıyor, takipçi ise tek bir eşikte çalışıyor. İnce ayarlı model bu eşikte daha çok yanlış pozitif üretiyor (59.622'ye karşı 46.871). Eşiği doğrulama videolarında ayarlamadım, bence bir sonraki adım bu.
-- **Takipte en büyük farkı takipçi yaptı.** Aynı modelle BoT-SORT, ByteTrack'e göre HOTA'yı 66,19'dan 68,06'ya çıkardı, kimlik değişimini 1.172'den 1.052'ye indirdi. Bunu kamera telafisine bağlıyordum, ama kazanç sabit kameralarda da var. Sebebi tam olarak ne, bilmiyorum.
+- **mAP'deki iyileşme takibe aynen yansımadı.** İnce ayar sınıfsız mAP50-95'i 0,561'den 0,604'e çıkardı, ama aynı takipçiyle (ByteTrack) HOTA sadece 66,02'den 66,19'a çıktı, MOTA ise 72,74'ten 69,54'e düştü. mAP bütün güven eşiklerini kapsıyor, takipçi ise tek bir eşikte çalışıyor. İnce ayarlı model bu eşikte daha çok yanlış pozitif üretiyor (59.622'ye karşı 46.871). Eşiği yükseltmeyi doğrulama videolarında denedim, yanlış pozitif azaldı ama kaçan araç arttı ve HOTA iyileşmedi.
+- **Takipte en büyük farkı takipçi yaptı.** Aynı modelle BoT-SORT, ByteTrack'e göre HOTA'yı 66,19'dan 68,06'ya çıkardı, kimlik değişimini 1.172'den 1.052'ye indirdi. Bunu kamera telafisine bağlıyordum, ama telafiyi kapatınca sonuç değişmedi. Kazancın tam olarak nereden geldiğini bilmiyorum.
 - **Titreyen kamera takibi en çok zorlayan durum.** 9 titreyen kamera videosunda video başına HOTA ortalaması 60,58, 31 sabit kamera videosunda 70,28 (ikisi de BoT-SORT).
 - **İnce ayarın en çok işe yaradığı yer küçük araçlar** (AP 0,124'ten 0,334'e). Bu videolarda araçların çoğu uzakta ve küçük, COCO modeli bunları kaçırıyor.
 - **Gece videolarında ince ayar sonucu kötüleştirdi** (mAP50-95 0,581'den 0,560'a). Düşüşün çoğu aynı yerde çekilmiş üç videodan geliyor: MVI_40761'de 0,366'dan 0,215'e, 40762'de 0,466'dan 0,362'ye, 40763'te 0,412'den 0,378'e (`gece_analizi.py`). Diğer bazı gece videolarında (40742, 40743, 40771, 40772) iyileşme var. Eğitimde gece verisi az değildi (7.494 eğitim karesinin 1.858'i gece), sebebini bulamadım. Sayımda da etkisi görülüyor: gece videolarında gerçek 515 aracın ince ayarlı modelle 469'u (BoT-SORT), COCO modeliyle 494'ü sayıldı.
@@ -223,6 +241,7 @@ Video 25 fps, yani ekran kartıyla gerçek zamandan biraz hızlı. Ekran kartıy
 | `gece_analizi.py` | gece videolarında iki modelin video başına mAP'i |
 | `takip_degerlendir.py` | test videolarında takip, TrackEval ile HOTA / MOTA / IDF1 ve çizgi sayımı hatası |
 | `takip_kamera_durumu.py` | takip sonuçlarını sabit ve titreyen kameralar için ayrı ayrı veriyor |
+| `izleyiciler/` | denediğim BoT-SORT ayarları (kamera telafisi kapalı, farklı eşikler) |
 | `yanlis_yon_testi.py` | yön haritasını videonun ilk yarısından öğrenip ikinci yarıda yanlış alarmı, ters oynatmada yakalamayı ölçüyor |
 | `isik_testi.py` | ışık rengi okumayı elle etiketlediğim 41 karede ölçüyor |
 | `hiz_testi.py` | hız tahminini gerçek kutularla ve modelin izleriyle karşılaştırıyor |
@@ -294,6 +313,7 @@ python gece_analizi.py --ft best.pt
 python takip_degerlendir.py --model best.pt --izleyici bytetrack.yaml --ad bytetrack_ft --kok D:/trafik_veri/takip --cikti sonuclar/takip_bytetrack.json
 python takip_degerlendir.py --model best.pt --izleyici botsort.yaml --ad botsort_ft --kok D:/trafik_veri/takip_b --cikti sonuclar/takip_botsort.json
 python takip_degerlendir.py --model yolo11n.pt --izleyici bytetrack.yaml --ad bytetrack_coco --kok D:/trafik_veri/takip_c --cikti sonuclar/takip_coco_bytetrack.json
+python takip_degerlendir.py --model best.pt --izleyici izleyiciler/botsort_kamerasiz.yaml --ad botsort_kamerasiz --kok D:/trafik_veri/takip_k --cikti sonuclar/takip_botsort_kamerasiz.json
 python takip_kamera_durumu.py
 python yanlis_yon_testi.py --model best.pt --izler D:/trafik_veri/takip_b/izleyiciler/botsort_ft/data --cikti sonuclar/yanlis_yon.json
 python hiz_testi.py --diziler MVI_20032,MVI_20033,MVI_20034,MVI_20035 --model best.pt

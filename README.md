@@ -8,7 +8,7 @@ Her parçayı ayrı ölçtüm. Tespiti test setinde mAP ile, takibi HOTA / MOTA 
 
 ![demo](sonuclar/demo.gif)
 
-*İnce ayarlı YOLO11n + BoT-SORT, UA-DETRAC MVI_20035. Sarı çizgiler sayım çizgileri, mavi çerçeveler şeritler ve izin verilen yön, beyaz çerçeve hızın ölçüldüğü bölge. Bu video eğitim setinden. Hız kalibrasyonu yapabildiğim tek kamera bu olduğu için demoyu burada gösteriyorum, aşağıdaki bütün ölçümler test videolarından.*
+*İnce ayarlı YOLO11n + BoT-SORT, UA-DETRAC MVI_20035. Sarı çizgiler sayım çizgileri, mavi çerçeveler şeritler ve izin verilen yön, beyaz çerçeve hızın ölçüldüğü bölge. Bu video eğitim setinden. Hız kalibrasyonu yapabildiğim tek kamera bu olduğu için demoyu burada gösteriyorum, aşağıdaki tespit, takip, sayım, yanlış yön ve ışık sonuçları test videolarından. NMS ve eşik denemeleri doğrulama videolarında, hız ve işlem hızı ölçümleri bu kameranın eğitim videolarında.*
 
 ## Nasıl çalışıyor
 
@@ -206,7 +206,7 @@ Uçtan uca işlem hızı (video okuma, tespit, takip, kurallar, çizim ve video 
 | RTX 3050 Ti Laptop (4 GB) | ByteTrack | 33,8 |
 | Ryzen 7 6800H (işlemci) | BoT-SORT | 21,9 |
 
-Video 25 fps, yani ekran kartıyla gerçek zamandan biraz hızlı. Ekran kartıyla işlemci arasındaki fark küçük, çünkü işin büyük kısmı model dışında ve işlemcide çalışıyor. BoT-SORT'un kamera hareketi tahmini tek başına kare başına yaklaşık 5 ms ekliyor. Docker imajı işlemci sürümüyle kuruluyor, yani Docker'da işlemci satırındaki hıza yakın bir hız beklerim (Docker'da ölçmedim).
+Video 25 fps, yani ekran kartıyla gerçek zamandan biraz hızlı. Ekran kartıyla işlemci arasındaki fark küçük, çünkü işin büyük kısmı model dışında ve işlemcide çalışıyor. BoT-SORT, ByteTrack'e göre kare başına yaklaşık 5 ms daha uzun sürüyor. Docker imajı işlemci sürümüyle kuruluyor, yani Docker'da işlemci satırındaki hıza yakın bir hız beklerim (Docker'da ölçmedim).
 
 ## Çıkardığım sonuçlar
 
@@ -224,7 +224,7 @@ Video 25 fps, yani ekran kartıyla gerçek zamandan biraz hızlı. Ekran kartıy
 - **Işık okuma ilk sürümde yanıltıcı bir %97,6 verdi.** Işık kutusunu takip ederken şablonun içine alttaki trafik de giriyordu, takip bir noktada ışıktan koptu. Değerlendirmede "son bilinen renk"i kullandığım için kopma sonuca yansımadı. İkinci denemede şablonun üstüne pay bıraktım, kamera yukarı kayınca şablon kadrajdan çıktı ve takip aşağı kaydı. Sonunda payı yatayda geniş, dikeyde ince yaptım, değerlendirmeyi her karedeki anlık okumayla yaptım ve 41 karenin görüntüsüne tek tek baktım. Doğru sonuç 41/41.
 - **Takibi ilk önce sınıf bazında NMS ile ölçtüm.** Yukarıda yazdığım gibi aynı araca iki sınıftan kutu gelince çift iz açılıyordu. Doğrulama videolarında sınıfsız NMS'i seçip test ölçümlerini yeniden yaptım. Eski sonuçlar `sonuclar/*_sinif_nms.json` dosyalarında.
 - **COCO tabanını ilk önce `half=True` ile ölçmüştüm.** Ultralytics bu parametrenin artık kullanılmadığını söylüyordu. Kaldırıp, sınıfsız ölçümde NMS'i de sınıfsız yaparak yeniden ölçtüm (mAP50 0,835'ten 0,841'e, mAP50-95 0,559'dan 0,561'e). Tablodaki sayılar yeni ölçüm.
-- **Doğrulama videolarının üçünü gündüz sanıyordum.** MVI_39801, 39811 ve 39821 görüntüde alacakaranlık, XML'de "gece" olarak etiketli. Yani doğrulamada hiç gündüz videosu yok, bunu eğitimden sonra fark ettim.
+- **Doğrulama videolarının üçünü gündüz sanıyordum.** MVI_39801, 39811 ve 39821 görüntüde alacakaranlık, XML'de "gece" olarak etiketli. Yani doğrulamada güneşli ya da bulutlu gündüz videosu yok (gündüz çekilen iki video da yağmurlu), bunu eğitimden sonra fark ettim.
 - **Sayım çizgisini otomatik seçmek bir videoda kötü sonuç verdi.** MVI_39501'de çizgi, gerçek izlerin en çok geçtiği yer olarak görüntünün üst kısmına düştü. Orada araçlar küçük ve otobüslerin arkasında kalıyor, gerçek 22 aracın 9'u sayıldı (COCO modeliyle 7'si). Gerçek kullanımda çizgiyi elle, kameraya yakın bir yere koymak gerekir.
 - **Video yazma kodu ilk kez API'yi denerken çalıştı ve hata verdi** (ffmpeg parametresinin adı yanlıştı). Birim testleri kuralları kontrol ediyordu, videoyu yazan kısmı değil.
 - **Işık etiket dosyasını `sahneler/` klasörüne koymuştum**, pano onu da sahne ayarı sanıp listeledi. `etiketler/` klasörüne taşıdım.
@@ -249,12 +249,12 @@ Video 25 fps, yani ekran kartıyla gerçek zamandan biraz hızlı. Ekran kartıy
 | `trafik/` | sayım, hız, yanlış yön, kırmızı ışık, kamera kayması ve çizim modülleri |
 | `api/main.py` | FastAPI servisi: video yükleme, iş kuyruğu, SQLite, sonuç ve olay uçları |
 | `pano/app.py` | Streamlit panosu |
-| `pano_ekran.py` | panonun ekran görüntüsünü Playwright ile alıyor |
+| `pano_ekran.py` | panonun ekran görüntüsünü Playwright ile alıyor (ayrıca `pip install playwright` ve `playwright install chromium` gerekiyor) |
 | `gorseller.py` | README'deki ışık, hız kalibrasyonu, eğitim grafiği ve GIF görselleri |
 | `sahneler/` | sahne ayarları (sayım çizgileri, şeritler, hız kalibrasyonu) |
 | `etiketler/` | ışık okuma testi için elle etiketlediğim kareler |
 | `ornek/ornek.mp4` | CI'da ve denemede kullanılan 10 saniyelik klip (UA-DETRAC MVI_20035) |
-| `testler/` | kural modüllerinin birim testleri |
+| `testler/` | kural modüllerinin birim testleri, API'de sahne JSON'u kontrolünün testi |
 | `Dockerfile`, `docker-compose.yml` | API ve pano iki servis olarak |
 | `.github/workflows/docker.yml` | birim testleri, imajı derleyip örnek klibi uçtan uca analiz eden CI |
 | `sonuclar/` | ölçümlerin JSON çıktıları ve görseller |
@@ -301,7 +301,18 @@ gdown "https://drive.google.com/uc?id=1fQC6CEWOeL9pnJ4ZdD7U2gromcnWDRgm"
 gdown --folder "https://drive.google.com/drive/folders/1am_x3ywLJnABq4REtzbi0XTu5csFrp8v"
 ```
 
-Betiklerde yollar `D:/trafik_veri` altında varsayılıyor, `--ham`, `--xml`, `--cikti` gibi argümanlarla değiştirilebiliyor.
+İnen zip dosyalarını şu düzende açmak gerekiyor (MAT etiketlerini kullanmadım):
+
+```
+D:/trafik_veri/
+├── ham/
+│   └── DETRAC-Images/MVI_20011/img00001.jpg, ...
+└── indirilen/annos/xml/
+    ├── DETRAC-Train-Annotations-XML/MVI_20011.xml, ...
+    └── DETRAC-Test-Annotations-XML/MVI_39031.xml, ...
+```
+
+Betiklerde yollar `D:/trafik_veri` altında varsayılıyor, `--ham`, `--xml`, `--cikti` gibi argümanlarla değiştirilebiliyor. Komutlardaki `best.pt`, `egit.py`'nin eğitim sonunda yazdığı ağırlık (varsayılan yeri `D:/trafik_veri/modeller/yolo11n/weights/best.pt`).
 
 ```
 python veri_hazirla.py
@@ -309,7 +320,7 @@ python egit.py
 python degerlendir_tespit.py --model yolo11n.pt --sinifsiz --cikti sonuclar/tespit_coco_yolo11n.json
 python degerlendir_tespit.py --model best.pt --sinifsiz --cikti sonuclar/tespit_yolo11n_ft_sinifsiz.json
 python degerlendir_tespit.py --model best.pt --cikti sonuclar/tespit_yolo11n_ft.json
-python gece_analizi.py --ft best.pt
+python gece_analizi.py --coco yolo11n.pt --ft best.pt
 python takip_degerlendir.py --model best.pt --izleyici bytetrack.yaml --ad bytetrack_ft --kok D:/trafik_veri/takip --cikti sonuclar/takip_bytetrack.json
 python takip_degerlendir.py --model best.pt --izleyici botsort.yaml --ad botsort_ft --kok D:/trafik_veri/takip_b --cikti sonuclar/takip_botsort.json
 python takip_degerlendir.py --model yolo11n.pt --izleyici bytetrack.yaml --ad bytetrack_coco --kok D:/trafik_veri/takip_c --cikti sonuclar/takip_coco_bytetrack.json

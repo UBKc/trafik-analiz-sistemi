@@ -9,8 +9,8 @@ jobs:
   birim-testleri:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install numpy opencv-python-headless pytest
@@ -19,7 +19,7 @@ jobs:
   imaj:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: imaji derle
         run: docker compose build
       - name: servisleri baslat

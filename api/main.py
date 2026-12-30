@@ -107,6 +107,8 @@ async def analiz_baslat(video: UploadFile = File(...), sahne: str = Form("{}"), 
         sahne_d = json.loads(sahne or "{}")
     except json.JSONDecodeError:
         raise HTTPException(400, "sahne gecerli bir JSON degil")
+    if not isinstance(sahne_d, dict):
+        raise HTTPException(400, "sahne bir JSON nesnesi olmali")
     uzanti = Path(video.filename or "video.mp4").suffix.lower() or ".mp4"
     if uzanti not in {".mp4", ".avi", ".mov", ".mkv"}:
         raise HTTPException(400, "desteklenmeyen video turu")

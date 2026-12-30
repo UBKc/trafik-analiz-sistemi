@@ -8,13 +8,11 @@ import numpy as np
 
 from trafik.ihlal import IsikRengi
 
-HAM = Path("D:/trafik_veri/ham/DETRAC-Images")
 
-
-def isik_gorseli(cikti, kareler=(1, 601, 1201, 1331, 1351, 2001)):
+def isik_gorseli(cikti, ham, kareler=(1, 601, 1201, 1331, 1351, 2001)):
     e = json.loads(Path("etiketler/isik_MVI_39361.json").read_text(encoding="utf-8"))
     okuyucu = IsikRengi(e["kutu"], takip_payi=e["takip_payi"])
-    dosyalar = sorted((HAM / "MVI_39361").glob("*.jpg"))
+    dosyalar = sorted((Path(ham) / "MVI_39361").glob("*.jpg"))
     parcalar = []
     for i, d in enumerate(dosyalar, start=1):
         kare = cv2.imread(str(d))
@@ -36,9 +34,9 @@ def isik_gorseli(cikti, kareler=(1, 601, 1201, 1331, 1351, 2001)):
     cv2.imwrite(cikti, np.hstack(satir[:-1]), [cv2.IMWRITE_JPEG_QUALITY, 92])
 
 
-def hiz_gorseli(cikti, sahne="sahneler/MVI_20032_hiz.json", olcek=12, x_aralik=(-14, 12), y_aralik=(-2, 40)):
+def hiz_gorseli(cikti, ham, sahne="sahneler/MVI_20032_hiz.json", olcek=12, x_aralik=(-14, 12), y_aralik=(-2, 40)):
     s = json.loads(Path(sahne).read_text(encoding="utf-8"))
-    kare = cv2.imread(str(HAM / s["ad"] / "img00001.jpg"))
+    kare = cv2.imread(str(Path(ham) / s["ad"] / "img00001.jpg"))
     g = np.float32(s["hiz"]["goruntu"])
     w = np.float32(s["hiz"]["dunya"])
     # kus bakisi: dunya koordinatini piksele ceviriyorum, y yukari dogru artiyor
@@ -111,6 +109,7 @@ def egitim_grafigi(cikti, csv_yolu="sonuclar/egitim_yolo11n.csv"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ne", default="isik,hiz")
+    ap.add_argument("--ham", default="D:/trafik_veri/ham/DETRAC-Images", help="MVI_* klasorlerinin oldugu klasor")
     ap.add_argument("--video", default="")
     ap.add_argument("--bas", type=float, default=0.0)
     ap.add_argument("--sure", type=float, default=5.0)
@@ -120,11 +119,11 @@ def main():
         gif_yap(a.video, a.gif, a.bas, a.sure)
     Path("sonuclar").mkdir(exist_ok=True)
     if "isik" in a.ne:
-        isik_gorseli("sonuclar/isik_okuma.jpg")
+        isik_gorseli("sonuclar/isik_okuma.jpg", a.ham)
     if "egitim" in a.ne:
         egitim_grafigi("sonuclar/egitim_grafigi.png")
     if "hiz" in a.ne:
-        hiz_gorseli("sonuclar/hiz_kalibrasyonu.jpg")
+        hiz_gorseli("sonuclar/hiz_kalibrasyonu.jpg", a.ham)
 
 
 if __name__ == "__main__":

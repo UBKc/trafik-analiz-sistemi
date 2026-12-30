@@ -11,9 +11,6 @@ from trafik.analiz import ARACLAR
 from trafik.hiz import HizOlcer
 from trafik.kamera import KameraKaymasi
 
-HAM = Path("D:/trafik_veri/ham/DETRAC-Images")
-XML = Path("D:/trafik_veri/indirilen/annos/xml/DETRAC-Train-Annotations-XML")
-
 
 def iou(a, b):
     x1, y1 = max(a[0], b[0]), max(a[1], b[1])
@@ -54,7 +51,7 @@ def esle(tahmin, gt):
     return {iz: max(v, key=v.get) for iz, v in oy.items()}
 
 
-def dizi_isle(ad, ref_kare, sahne, fps, model_yolu, izleyici="botsort.yaml"):
+def dizi_isle(ad, ham, xml, ref_kare, sahne, fps, model_yolu, izleyici="botsort.yaml"):
     # ayni yerdeki diziler icin kaymayi sahnenin cizildigi kareye gore olcuyorum
     kamera = KameraKaymasi()
     kamera.guncelle(ref_kare)
@@ -65,7 +62,7 @@ def dizi_isle(ad, ref_kare, sahne, fps, model_yolu, izleyici="botsort.yaml"):
         from ultralytics import YOLO
         model = YOLO(model_yolu)
         secili = [i for i, n in model.names.items() if n in ARACLAR]
-    dosyalar = sorted((HAM / ad).glob("*.jpg"))
+    dosyalar = sorted((Path(ham) / ad).glob("*.jpg"))
     for k, d in enumerate(dosyalar, start=1):
         kare = cv2.imread(str(d))
         kaymalar[k] = kamera.guncelle(kare)
@@ -74,7 +71,7 @@ def dizi_isle(ad, ref_kare, sahne, fps, model_yolu, izleyici="botsort.yaml"):
             if r.boxes is not None and r.boxes.id is not None:
                 for xyxy, iz in zip(r.boxes.xyxy.cpu().numpy(), r.boxes.id.int().cpu().numpy()):
                     tahmin[k].append((int(iz), *xyxy.tolist()))
-    s = xml_oku(str(XML / f"{ad}.xml"))
+    s = xml_oku(str(Path(xml) / f"{ad}.xml"))
     gt = defaultdict(list)
     for k, liste in s["kareler"].items():
         for t in liste:
@@ -100,7 +97,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sahne", default="sahneler/MVI_20032_hiz.json")
     ap.add_argument("--diziler", default="MVI_20032")
-    ap.add_argument("--referans", default="D:/trafik_veri/ham/DETRAC-Images/MVI_20032/img00001.jpg")
+    ap.add_argument("--ham", default="D:/trafik_veri/ham/DETRAC-Images", help="MVI_* klasorlerinin oldugu klasor")
+    ap.add_argument("--xml", default="D:/trafik_veri/indirilen/annos/xml/DETRAC-Train-Annotations-XML")
+    ap.add_argument("--referans", default="", help="bos birakinca sahnenin cizildigi videonun ilk karesi")
     ap.add_argument("--model", default="")
     ap.add_argument("--izleyici", default="botsort.yaml")
     ap.add_argument("--cikti", default="sonuclar/hiz_kontrol.json")
@@ -108,12 +107,12 @@ def main():
 
     sahne = json.loads(Path(a.sahne).read_text(encoding="utf-8"))
     fps = sahne.get("fps", 25)
-    ref_kare = cv2.imread(a.referans)
+    ref_kare = cv2.imread(a.referans or str(Path(a.ham) / sahne["ad"] / "img00001.jpg"))
     sonuc = {"sahne": a.sahne, "diziler": {}}
     tum_gt, tum_oran, farklar = [], [], []
     tahmin_olculen = 0
     for ad in a.diziler.split(","):
-        d = dizi_isle(ad, ref_kare, sahne, fps, a.model, a.izleyici)
+        d = dizi_isle(ad, a.ham, a.xml, ref_kare, sahne, fps, a.model, a.izleyici)
         kx = [v[0] for v in d["kaymalar"].values()]
         ky = [v[1] for v in d["kaymalar"].values()]
         oranlar = [np.median(v["uzak"]) / np.median(v["yakin"]) for v in d["gt_yu"].values()

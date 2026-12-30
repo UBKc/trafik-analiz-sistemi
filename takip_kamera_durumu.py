@@ -8,6 +8,10 @@ import trackeval
 from detrac import xml_listesi, xml_oku
 
 
+def dizi_klasorleri(ham):
+    return {p.name: p for p in Path(ham).rglob("MVI_*") if p.is_dir()}
+
+
 def dizi_bazinda(kok, ad, uzunluklar):
     ev = trackeval.Evaluator({"USE_PARALLEL": False, "PRINT_RESULTS": False, "PRINT_CONFIG": False,
                               "TIME_PROGRESS": False, "OUTPUT_SUMMARY": False, "OUTPUT_DETAILED": False,
@@ -35,7 +39,8 @@ def main():
     a = ap.parse_args()
 
     diziler = {x.stem: xml_oku(x) for x in xml_listesi(a.xml)}
-    uzunluklar = {s: len(list((Path(a.ham) / s).glob("*.jpg"))) for s in diziler}
+    klasorler = dizi_klasorleri(a.ham)
+    uzunluklar = {s: len(list(klasorler[s].glob("*.jpg"))) for s in diziler}
     sonuc = {"kare": sum(uzunluklar.values()), "gruplar": {}, "diziler": {}}
     for parca in a.izleyiciler.split(","):
         kok, ad = parca.rsplit(":", 1)
